@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematical Puzzles in Music — Carlo M. Russian</title>
+  <meta name="description" content="A closer look at Carlo M. Russian's MSc thesis on rhythm strings, Farey neighbours, rotating polygons on the circle of fifths, MIDI, and tuning puzzles.">
+  <meta name="author" content="Carlo M. Russian">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="canonical" href="https://fibonachos.github.io/projects/mathematical-puzzles-in-music.html">
+  <link rel="me" href="https://github.com/Fibonachos">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlo M. Russian — Selected academic work">
+  <meta property="og:url" content="https://fibonachos.github.io/projects/mathematical-puzzles-in-music.html">
+  <meta property="og:title" content="Mathematical Puzzles in Music — Carlo M. Russian">
+  <meta property="og:description" content="Rhythm strings, Farey neighbours, reconstructed Python, regenerated MIDI, and a rotating-polygon demonstration.">
+  <meta property="og:image" content="https://fibonachos.github.io/assets/images/social-card.png">
+  <meta property="og:image:alt" content="Carlo M. Russian — Mathematical Puzzles in Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fibonachos.github.io/assets/images/social-card.png">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']]
+      }
+    };
+  </script>
+  <script async
+    src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+  </script>
+</head>
+<body data-page="music-project">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="../" aria-label="Carlo M. Russian, home">
+        <span class="identity-name">Carlo M. Russian</span>
+        <span class="identity-subtitle">Selected academic work in probability, information theory, and the mathematics of music</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="#result">Result</a>
+        <a class="nav-link" href="#code">Code</a>
+        <a class="nav-link" href="#audio">Audio</a>
+        <a class="nav-link" href="#animation">Polygon</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="project-hero shell" aria-labelledby="page-title">
+      <p class="breadcrumb"><a href="../">Selected work</a> <span aria-hidden="true">/</span> Featured thesis</p>
+      <div class="project-hero-grid">
+        <div>
+          <p class="eyebrow">MSc Thesis, ETH Zürich · 2024</p>
+          <h1 id="page-title">Mathematical Puzzles in Music</h1>
+          <p class="project-question">What remains of a two-part polyrhythm when only the tick order is kept?</p>
+          <p class="project-hero-summary">Encoding that order as a rhythm string gives a common-prefix pattern for neighbouring Farey fractions. This page follows the path from generated examples to the thesis result and Python code.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="../assets/documents/mathematical-puzzles-in-music.pdf">Read thesis</a>
+          </div>
+        </div>
+        <figure class="hero-notation">
+          <figcaption>One cycle of <span class="math-inline">3:2</span></figcaption>
+          <p><span aria-hidden="true">3:2&nbsp; → &nbsp;</span><code>*101</code></p>
+          <p><code>*</code> together · <code>1</code> first rhythm · <code>0</code> second rhythm</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="result" class="section shell project-section" aria-labelledby="result-title">
+      <div class="section-heading section-heading-narrow">
+        <p class="eyebrow">Question → representation</p>
+        <h2 id="result-title">Strip away the time information.</h2>
+        <p>For a two-part polyrhythm <code>a:b</code>, the thesis writes <code>1</code> when the first rhythm ticks, <code>0</code> when the second ticks, and <code>*</code> when both tick together. The resulting string can be compared without referring to tempo or duration.</p>
+      </div>
+
+      <div class="comparison-panel" aria-labelledby="comparison-title">
+        <div class="comparison-intro">
+          <div>
+            <p class="eyebrow">Finite comparison</p>
+            <h3 id="comparison-title">When do two rhythm strings begin alike?</h3>
+          </div>
+          <p>Choose two reduced ratios. The browser generates both strings, checks the Farey determinant, and highlights their common prefix.</p>
+        </div>
+
+        <div id="rhythm-presets" class="comparison-presets" aria-label="Comparison presets" hidden>
+          <span>Examples</span>
+          <button type="button" data-rhythm-preset="3,7,4,9">Farey 3:7 and 4:9</button>
+          <button type="button" data-rhythm-preset="3,2,5,3">Fibonacci 3:2 and 5:3</button>
+          <button type="button" data-rhythm-preset="3,7,5,9">Non-neighbours 3:7 and 5:9</button>
+        </div>
+
+        <form id="rhythm-compare-form" class="comparison-form" hidden>
+          <fieldset class="ratio-fieldset">
+            <legend>First rhythm <span class="math-inline">a:b</span></legend>
+            <div class="ratio-fields">
+              <label for="left-a">a</label>
+              <input id="left-a" name="left-a" type="number" min="1" max="64" step="1" value="3" inputmode="numeric">
+              <span class="ratio-separator" aria-hidden="true">:</span>
+              <label for="left-b">b</label>
+              <input id="left-b" name="left-b" type="number" min="1" max="64" step="1" value="7" inputmode="numeric">
+            </div>
+          </fieldset>
+          <fieldset class="ratio-fieldset">
+            <legend>Second rhythm <span class="math-inline">c:d</span></legend>
+            <div class="ratio-fields">
+              <label for="right-a">c</label>
+              <input id="right-a" name="right-a" type="number" min="1" max="64" step="1" value="4" inputmode="numeric">
+              <span class="ratio-separator" aria-hidden="true">:</span>
+              <label for="right-b">d</label>
+              <input id="right-b" name="right-b" type="number" min="1" max="64" step="1" value="9" inputmode="numeric">
+            </div>
+          </fieldset>
+          <button class="button button-primary" type="submit">Compare strings</button>
+        </form>
+
+        <noscript><p class="artifact-note">JavaScript is required to compare additional ratios. The default generated example, theorem statement, thesis, and downloadable Python remain available.</p></noscript>
+
+        <div id="comparison-results" class="comparison-results" aria-live="polite">
+          <div class="comparison-strings">
+            <div class="comparison-string">
+              <p id="comparison-left-ratio">3:7</p>
+              <output id="comparison-left-string" for="left-a left-b"><mark class="common-prefix">*00100100</mark></output>
+            </div>
+            <div class="comparison-string">
+              <p id="comparison-right-ratio">4:9</p>
+              <output id="comparison-right-string" for="right-a right-b"><mark class="common-prefix">*00100100</mark><span>100</span></output>
+            </div>
+          </div>
+          <div class="comparison-summary">
+            <p id="comparison-determinant" class="comparison-determinant">|3 × 9 − 7 × 4| = 1</p>
+            <p id="comparison-verdict"><strong>Farey neighbours.</strong> The theorem predicts agreement through 9 characters; this generated pair agrees through 9.</p>
+            <p id="comparison-note" class="comparison-note">String lengths: 9 and 12 characters.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-explanation">
+        <div>
+          <div class="theorem-box">
+            <p class="theorem-label">Statement proved in the thesis</p>
+            <p>If <span class="math-inline">\( \frac{a}{b} \)</span> and <span class="math-inline">\( \frac{c}{d} \)</span> are Farey neighbours in lowest terms, with <span class="math-inline">\( a\leq c \)</span> and <span class="math-inline">\( b\leq d \)</span>, then the rhythm strings for <span class="math-inline">\(a:b\)</span> and <span class="math-inline">\(c:d\)</span> agree through the first <span class="math-inline">\(a + b − 1\)</span> characters.</p>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">From pattern to proof</p>
+          <h3>Finding the right generalisation</h3>
+          <p> The natural generalisation of the connection between Fibonacci numbers and polyrhythm strings turns out not to be Lucas numbers or other recursively defined sequences. It instead involves <i>Farey neighbours</i>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" class="section shell project-section" aria-labelledby="code-title">
+      <div class="section-heading section-heading-narrow">
+        <p class="eyebrow">Representation → implementation</p>
+        <h2 id="code-title">Exploratory work in Python</h2>
+        <p>A lot of the initial exploration, which involved working through concrete examples to find interesting patterns, was done using the code below.</p>
+      </div>
+      <div class="code-layout">
+        <div class="code-file-list">
+          <a class="code-file" href="../assets/code/music/reconstructed/rhythm_strings.py" download>
+            <span>rhythm_strings.py</span>
+            <small>Exact integer-grid rhythm-string generation</small>
+          </a>
+          <a class="code-file" href="../assets/code/music/reconstructed/farey_polyrhythms.py" download>
+            <span>farey_polyrhythms.py</span>
+            <small>Farey sequences and the polyrhythm dictionary</small>
+          </a>
+          <a class="code-file" href="../assets/code/music/reconstructed/polyrhythm_midi.py" download>
+            <span>polyrhythm_midi.py</span>
+            <small>Two-track MIDI with thesis timing</small>
+          </a>
+          <a class="code-file" href="../assets/code/music/reconstructed/rotating_polygon_midi.py" download>
+            <span>rotating_polygon_midi.py</span>
+            <small>Circle-of-fifths intersection events</small>
+          </a>
+          <a class="code-file" href="../assets/code/music/reconstructed/polygon_animation.py" download>
+            <span>polygon_animation.py</span>
+            <small>Pygame visualisation</small>
+          </a>
+          <a class="code-file" href="../assets/code/music/tests/test_music_code.py" download>
+            <span>test_music_code.py</span>
+            <small>Regression checks against thesis examples</small>
+          </a>
+        </div>
+        <div class="code-sample" aria-label="Python rhythm-string function excerpt">
+<pre><code>grid_size = math.lcm(a, b)
+ticks_a = {(grid_size // a) * i for i in range(a)}
+ticks_b = {(grid_size // b) * i for i in range(b)}
+
+for position in range(grid_size):
+    if position in ticks_a and position in ticks_b:
+        symbols.append("*")
+    elif position in ticks_a:
+        symbols.append("1")
+    elif position in ticks_b:
+        symbols.append("0")</code></pre>
+          <p>The same event model drives the comparison above. The polygon scripts retain a separate geometric, tolerance-based model.</p>
+          <div class="project-actions">
+            <a class="button button-primary" href="../assets/code/music/music-code.zip" download>Download code bundle</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audio" class="section shell project-section" aria-labelledby="audio-title">
+      <div class="section-heading section-heading-narrow">
+        <p class="eyebrow">Order → sound</p>
+        <h2 id="audio-title">Hear the pattern continue</h2>
+        <p>These first four Fibonacci polyrhythms form a nested sequence: each rhythm string begins with the complete string before it. Listen for each opening to reappear in the next example.</p>
+      </div>
+      <div class="media-grid">
+        <figure class="media-card">
+          <figcaption><strong>3:2 polyrhythm</strong><span><code>*101</code> · three cycles</span></figcaption>
+          <audio controls preload="metadata">
+            <source src="../assets/audio/polyrhythm-3-2.mp3?cycles=3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <a class="download-link" href="../assets/audio/polyrhythm-3-2.mid" download>Download MIDI</a>
+        </figure>
+        <figure class="media-card">
+          <figcaption><strong>5:3 polyrhythm</strong><span><code>*101101</code> · three cycles</span></figcaption>
+          <audio controls preload="metadata">
+            <source src="../assets/audio/polyrhythm-5-3.mp3?cycles=3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <a class="download-link" href="../assets/audio/polyrhythm-5-3.mid" download>Download MIDI</a>
+        </figure>
+        <figure class="media-card">
+          <figcaption><strong>8:5 polyrhythm</strong><span><code>*10110101101</code> · three cycles</span></figcaption>
+          <audio controls preload="metadata">
+            <source src="../assets/audio/polyrhythm-8-5.mp3?cycles=3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <a class="download-link" href="../assets/audio/polyrhythm-8-5.mid" download>Download MIDI</a>
+        </figure>
+        <figure class="media-card">
+          <figcaption><strong>13:8 polyrhythm</strong><span><code>*1011010110110101101</code> · three cycles</span></figcaption>
+          <audio controls preload="metadata">
+            <source src="../assets/audio/polyrhythm-13-8.mp3?cycles=3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <a class="download-link" href="../assets/audio/polyrhythm-13-8.mid" download>Download MIDI</a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="animation" class="section shell project-section" aria-labelledby="animation-title">
+      <div class="section-heading section-heading-narrow">
+        <p class="eyebrow">A second puzzle · geometry → event sequence → sound</p>
+        <h2 id="animation-title">Which notes does the polygon cross?</h2>
+        <p id="animation-context">The Farey section above turns a polyrhythm into the order of its ticks. This animation moves to an earlier, separate question from the thesis: place a regular polygon inside the circle of fifths, rotate it, and record the pitches touched by its vertices.</p>
+        <p>Change the number of sides or the direction and compare the resulting event sequence. The experiment reveals patterns that the thesis then predicts using modular arithmetic, Bézout coefficients, and the extended Euclidean algorithm.</p>
+        <p id="animation-audio-context">Each exact crossing also sounds the corresponding pitch. Crossings that occur at the same rotation are heard together as a chord, so the diagram, event history, and sound all express the same sequence.</p>
+      </div>
+      <div class="animation-layout">
+        <div class="canvas-frame">
+          <canvas id="polygon-canvas" width="900" height="620" role="img" aria-label="A regular polygon rotating inside the circle of fifths. Notes are highlighted when a polygon vertex crosses them." aria-describedby="animation-context animation-audio-context animation-guide" hidden></canvas>
+          <img id="polygon-fallback" class="animation-fallback" src="../assets/images/polygon-poster.svg" alt="Static diagram of a regular pentagon inside the circle of fifths." width="1000" height="720">
+        </div>
+        <div id="animation-controls" class="animation-controls" aria-label="Animation controls" hidden>
+          <div class="control-group">
+            <label for="polygon-sides">Polygon sides</label>
+            <input id="polygon-sides" type="range" min="3" max="11" value="5" step="1">
+            <output id="polygon-sides-output" for="polygon-sides">5</output>
+          </div>
+          <div class="control-group">
+            <label for="polygon-direction">Direction</label>
+            <select id="polygon-direction">
+              <option value="clockwise" selected>Clockwise</option>
+              <option value="anticlockwise">Anti-clockwise</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="polygon-volume">Sound level</label>
+            <input id="polygon-volume" type="range" min="0" max="100" value="55" step="1" aria-describedby="polygon-sound-note">
+            <output id="polygon-volume-output" for="polygon-volume">55%</output>
+          </div>
+          <aside id="animation-guide" class="animation-guide" aria-label="Suggested comparisons">
+            <p class="animation-guide-label">What to test</p>
+            <ul>
+              <li><strong>3 and 4 sides:</strong> several vertices meet note points together, producing chords.</li>
+              <li><strong>5 and 7 sides:</strong> both produce chromatic sequences, but with opposite chirality.</li>
+              <li><strong>Reverse the rotation:</strong> compare how the event order changes.</li>
+            </ul>
+          </aside>
+          <div class="control-actions">
+            <button id="polygon-toggle" class="button button-primary" type="button">Play</button>
+            <button id="polygon-reset" class="button button-secondary" type="button">Reset</button>
+            <button id="polygon-sound-toggle" class="button button-secondary sound-toggle" type="button" aria-pressed="true" aria-describedby="polygon-sound-note">Sound on</button>
+          </div>
+          <p id="polygon-status" class="animation-status" aria-live="polite">Paused. 5-gon at its starting position. Sound on.</p>
+          <div class="event-history">
+            <p class="event-history-label">Recent intersections</p>
+            <ol id="polygon-history" aria-label="Recent circle-of-fifths intersections">
+              <li>Play the polygon to record a sequence.</li>
+            </ol>
+          </div>
+          <p id="polygon-sound-note" class="control-note">Sound is synthesized in the browser and begins only after you press Play. The animation is paused by default and remains paused when reduced-motion preferences are detected.</p>
+          <a class="text-link" href="../assets/code/music/reconstructed/polygon_animation.py" download>Download reconstructed Pygame script</a>
+        </div>
+      </div>
+      <noscript><p class="artifact-note">JavaScript is required for the rotating sequence and live sound. The static circle-of-fifths diagram remains available as a fallback.</p></noscript>
+      <p class="artifact-note">For polygons with five or more sides, the readout holds the latest crossing until the next event; highlighted note points still mark the crossing itself. Event history and browser-synthesized sound use the same exact crossing phases, and notes are grouped only when their crossings occur at the same rotation. The live synthesizer is a later browser implementation of the thesis's pitch mapping. The originating graphical setup is attributed in the thesis to AlgoMotion.</p>
+    </section>
+
+    <section class="section shell project-section" aria-labelledby="other-title">
+      <div class="section-heading section-heading-narrow">
+        <p class="eyebrow">Other material in the thesis</p>
+        <h2 id="other-title">Notation, modular arithmetic, and tuning</h2>
+      </div>
+      <div class="image-card-grid">
+        <figure class="image-card">
+          <img src="../assets/images/three-against-two-notation.png" alt="Traditional staff notation for a three-against-two polyrhythm, with triplets above and duplets below." width="488" height="508" loading="lazy">
+          <figcaption>The thesis compares order strings with TUBS and traditional notation for two-part polyrhythms.</figcaption>
+        </figure>
+        <figure class="image-card image-card-wide">
+          <img src="../assets/images/benedetti-notation.png" alt="Colour-coded musical notation used to track pitch relationships in Benedetti's tuning puzzle." width="726" height="370" loading="lazy">
+          <figcaption>The tuning chapter calculates how repeating Benedetti’s progression shifts the starting pitch by the syntonic comma, <span class="math-inline">81/80</span>.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>Carlo M. Russian</p>
+      <nav aria-label="Footer navigation">
+        <a href="../">Home</a>
+        <a href="mailto:carlo.maria.russian@gmail.com">Email</a>
+        <a href="../assets/documents/mathematical-puzzles-in-music.pdf">Thesis</a>
+        <a href="#main-content">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

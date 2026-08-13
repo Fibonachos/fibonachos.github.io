@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carlo M. Russian — Selected academic work</title>
+  <meta name="description" content="Selected academic work by Carlo M. Russian in probability, information theory, and mathematical structures in music, with reports, reconstructed code, audio, and visual demonstrations.">
+  <meta name="author" content="Carlo M. Russian">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="canonical" href="https://fibonachos.github.io/">
+  <link rel="me" href="https://github.com/Fibonachos">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Carlo M. Russian — Selected academic work">
+  <meta property="og:url" content="https://fibonachos.github.io/">
+  <meta property="og:title" content="Carlo M. Russian — Selected academic work">
+  <meta property="og:description" content="Academic projects in mathematical music, thermodynamically self-contained clocks, and large-deviation theory.">
+  <meta property="og:image" content="https://fibonachos.github.io/assets/images/social-card.png">
+  <meta property="og:image:alt" content="Carlo M. Russian — selected academic work in mathematics">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fibonachos.github.io/assets/images/social-card.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']]
+      }
+    };
+  </script>
+  <script async
+    src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="./" aria-label="Carlo M. Russian, home">
+        <span class="identity-name">Carlo M. Russian</span>
+        <span class="identity-subtitle">Selected academic work in probability, information theory, and the mathematics of music</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <!-- Add the final CV file, then copy data-href to href and remove hidden. -->
+        <a class="nav-link" data-href="assets/documents/cv.pdf" hidden>CV</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="assets/documents/mathematical-puzzles-in-music.pdf">Thesis</a>
+        <a class="nav-link" href="assets/documents/large-deviations-submitted.pdf">Essay</a>
+        <a class="nav-link" href="mailto:carlo.maria.russian@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="landing-hero-grid">
+        <div>
+          <p class="eyebrow">Featured thesis · Mathematics of music</p>
+          <h1 id="hero-title">How are polyrhythms related to Fibonacci numbers?</h1>
+          <p class="hero-summary">I studied Applied Mathematics at ETH Zürich and Mathematics at Warwick, and now work in data science. This thesis finds a pattern relating Fibonacci numbers and Farey neighbours to rhythm strings; two further projects study rare events in probability and self-contained clocks.</p>
+          <div class="hero-actions" aria-label="Featured links">
+            <a class="button button-primary" href="projects/mathematical-puzzles-in-music.html">Explore the thesis</a>
+          </div>
+        </div>
+        <figure class="hero-prefix">
+          <figcaption>Example of Fibonacci polyrhythms</figcaption>
+          <div>
+            <span>5:3</span>
+            <code><mark class="common-prefix">*101101</mark></code>
+          </div>
+          <div>
+            <span>8:5</span>
+            <code><mark class="common-prefix">*101101</mark>01101</code>
+          </div>
+          <p><span class="math-inline">|8·3 − 5·5| = 1</span>. The shorter string is the shared prefix. The general statement is proved in the thesis.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="section shell" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="projects-title">Three mathematical questions.</h2>
+      </div>
+
+      <article id="featured-project" class="featured-project" aria-labelledby="music-title">
+        <div class="project-heading">
+          <div>
+            <p class="project-kicker">Featured project</p>
+            <h3 id="music-title">Mathematical Puzzles in Music</h3>
+            <p class="project-meta">MSc Thesis, ETH Zürich · 2024</p>
+          </div>
+          <p class="project-index" aria-hidden="true">01</p>
+        </div>
+
+        <div class="featured-grid">
+          <div class="project-copy">
+            <p class="project-lede">A two-part rhythm becomes a string: <code>1</code> and <code>0</code> record which layer ticks next, while <code>*</code> marks a simultaneous tick. This representation makes order patterns visible while ignoring exact timing.</p>
+            <p>The thesis proves a common-prefix property for neighbouring Farey fractions, extending a pattern first observed for consecutive Fibonacci ratios.</p>
+
+            <div class="project-actions" aria-label="Mathematical Puzzles in Music links">
+              <a class="button button-primary" href="projects/mathematical-puzzles-in-music.html">Compare rhythm strings</a>
+              <a class="button button-secondary" href="assets/documents/mathematical-puzzles-in-music.pdf">Read thesis</a>
+              <a class="text-link" href="projects/mathematical-puzzles-in-music.html#code">See Python</a>
+            </div>
+          </div>
+
+          <div class="project-thread" aria-label="Question, result, and artifacts">
+            <div>
+              <p class="distinction-label">Definition</p>
+              <p>Replace a more complex object with a finite order string.</p>
+            </div>
+            <div>
+              <p class="distinction-label">Result</p>
+              <p>Relate shared prefixes to the Farey-neighbour determinant condition.</p>
+            </div>
+            <div>
+              <p class="distinction-label">Artifacts</p>
+              <p>See the proof, Python code, generated examples, MIDI, and a polygon visualisation with synchronized sound.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="project-list">
+        <article class="project-card" aria-labelledby="large-title">
+          <div class="project-card-heading">
+            <div>
+              <p class="project-kicker">Expository Essay</p>
+              <h3 id="large-title">Large Deviations</h3>
+              <p class="project-meta">Third-Year Essay, University of Warwick · 2021</p>
+            </div>
+            <p class="project-index" aria-hidden="true">02</p>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-question">How can one quantify events that are too rare for law-of-large-numbers or central-limit intuition?</p>
+            <p>I took some complex proofs in measure theory, e.g. Schilder’s theorem, and filled in the gaps to make the exposition more digestible for an intended audience of undergraduate students. I also worked through the contraction-principle derivation for a small-noise stochastic differential equation.</p>
+            <div class="project-actions">
+              <a class="button button-secondary" href="assets/documents/large-deviations-submitted.pdf">Read original submission</a>
+              <a class="text-link" href="assets/documents/large-deviations-submitted.pdf" download>Download PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" aria-labelledby="clocks-title">
+          <div class="project-card-heading">
+            <div>
+              <p class="project-kicker">Exploratory research</p>
+              <h3 id="clocks-title">Information Theory of Thermodynamically Self-contained Clocks</h3>
+              <p class="project-meta">Research Project, Quantum Information Theory Group, ETH Zürich</p>
+            </div>
+            <p class="project-index" aria-hidden="true">03</p>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-question">How are the time of the <span class="math-inline">\(n\)</span>th tick and the number of ticks observed by time <span class="math-inline">\(t\)</span> related?</p>
+            <p>Renewal-process calculations were used to explore approximate translations between these descriptions, Brownian-clock models, entropy production, and relative entropy. The work produced partial calculations and unresolved directions rather than an exact reconciliation or universal bound.</p>
+            <details class="project-details">
+              <summary>Mathematical scope</summary>
+              <p>The report studies renewal processes, tick-time and tick-count distributions, regularity, reversible or “free” clocks modelled through differences of Poisson processes, and candidate relative-entropy quantities. The approximate variance relation used in the framework translation is credited in the report to Ralph Silva. </p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-compact shell" aria-labelledby="artifacts-title">
+      <div class="section-heading section-heading-narrow">
+        <p id="artifacts-title" class="eyebrow">Artifact provenance</p>
+      </div>
+      <div class="provenance-grid">
+        <p><strong>Reports.</strong> All documents are in their original submitted version. </p>
+        <p><strong>Code and media.</strong> The music scripts were reconstructed from code embedded in the thesis. MIDI and MP3 examples were regenerated from those scripts; the web animation and its live sound are later browser ports of the same geometry and pitch mapping.</p>
+        <p><strong>Attribution.</strong> The rotating-polygon premise is credited in the thesis to AlgoMotion; the subsequent implementation and mathematical analysis are the author’s work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>Carlo M. Russian</p>
+      <nav aria-label="Footer navigation">
+        <a href="mailto:carlo.maria.russian@gmail.com">Email</a>
+        <a href="assets/documents/mathematical-puzzles-in-music.pdf">Thesis</a>
+        <a href="assets/documents/large-deviations-submitted.pdf">Essay</a>
+        <a href="projects/mathematical-puzzles-in-music.html">Music project</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+<title id="title">Pentagon on the circle of fifths</title>
+<desc id="desc">A regular pentagon is inscribed in a circle labelled with the twelve notes of the circle of fifths. This is the static fallback for the rotating polygon demonstration.</desc>
+<rect width="1000" height="720" rx="22" fill="#fffdfa"/>
+<text x="60" y="66" font-family="system-ui, sans-serif" font-size="25" font-weight="650" fill="#22211f">Rotating polygons on the circle of fifths</text>
+<text x="60" y="102" font-family="system-ui, sans-serif" font-size="18" fill="#67635d">Static fallback: a regular pentagon at the start of the regenerated animation.</text>
+<circle cx="500" cy="350" r="240" fill="none" stroke="#22211f" stroke-width="2"/>
+<polygon points="500.0,110.0 728.3,275.8 641.1,544.2 358.9,544.2 271.7,275.8" fill="none" stroke="#4f785d" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="500.0" cy="110.0" r="6" fill="#8b3d24"/>
+<text x="500.0" y="65.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">C</text>
+<circle cx="620.0" cy="142.2" r="6" fill="#8b3d24"/>
+<text x="646.0" y="104.1" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">F</text>
+<circle cx="707.8" cy="230.0" r="6" fill="#8b3d24"/>
+<text x="752.9" y="211.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">Bb</text>
+<circle cx="740.0" cy="350.0" r="6" fill="#8b3d24"/>
+<text x="792.0" y="357.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">Eb</text>
+<circle cx="707.8" cy="470.0" r="6" fill="#8b3d24"/>
+<text x="752.9" y="503.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">Ab</text>
+<circle cx="620.0" cy="557.8" r="6" fill="#8b3d24"/>
+<text x="646.0" y="609.9" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">Db</text>
+<circle cx="500.0" cy="590.0" r="6" fill="#8b3d24"/>
+<text x="500.0" y="649.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">F#</text>
+<circle cx="380.0" cy="557.8" r="6" fill="#8b3d24"/>
+<text x="354.0" y="609.9" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">B</text>
+<circle cx="292.2" cy="470.0" r="6" fill="#8b3d24"/>
+<text x="247.1" y="503.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">E</text>
+<circle cx="260.0" cy="350.0" r="6" fill="#8b3d24"/>
+<text x="208.0" y="357.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">A</text>
+<circle cx="292.2" cy="230.0" r="6" fill="#8b3d24"/>
+<text x="247.1" y="211.0" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">D</text>
+<circle cx="380.0" cy="142.2" r="6" fill="#8b3d24"/>
+<text x="354.0" y="104.1" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#22211f">G</text>
+<text x="500" y="676" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#67635d">The browser demonstration highlights a note when a polygon vertex passes its point.</text></svg>
